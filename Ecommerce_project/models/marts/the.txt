@@ -1,1 +1,0 @@
-Marts are created and verified running via dbt test , and dbt running
