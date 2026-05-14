@@ -1,0 +1,262 @@
+version: 2
+
+models:
+  - name: hub_customer
+    description: "Raw Vault Hub for Customer entities. Contains customer business keys with load metadata."
+    meta:
+      owner: "Data Engineering"
+      tier: "raw_vault"
+      vault_type: "hub"
+    columns:
+      - name: hub_customer_key
+        description: "Surrogate key for the hub_customer table"
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Business key - Customer identifier from source system"
+        tests:
+          - not_null
+
+      - name: load_date
+        description: "Date when the record was loaded"
+        tests:
+          - not_null
+
+      - name: load_timestamp
+        description: "Timestamp when the record was loaded"
+        tests:
+          - not_null
+
+      - name: record_source
+        description: "Source file or system identifier"
+        tests:
+          - not_null
+
+      - name: dbt_load_timestamp
+        description: "Timestamp when dbt loaded the record"
+        tests:
+          - not_null
+
+  - name: hub_order
+    description: "Raw Vault Hub for Order entities. Contains order business keys with load metadata."
+    meta:
+      owner: "Data Engineering"
+      tier: "raw_vault"
+      vault_type: "hub"
+    columns:
+      - name: hub_order_key
+        description: "Surrogate key for the hub_order table"
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: "Business key - Order identifier from source system"
+        tests:
+          - not_null
+
+      - name: load_date
+        description: "Date when the record was loaded"
+        tests:
+          - not_null
+
+      - name: load_timestamp
+        description: "Timestamp when the record was loaded"
+        tests:
+          - not_null
+
+      - name: record_source
+        description: "Source file or system identifier"
+        tests:
+          - not_null
+
+      - name: dbt_load_timestamp
+        description: "Timestamp when dbt loaded the record"
+        tests:
+          - not_null
+
+  - name: sat_customer_details
+    description: "Raw Vault Satellite for Customer attributes. Append-only satellite tracking customer characteristics with change detection."
+    meta:
+      owner: "Data Engineering"
+      tier: "raw_vault"
+      vault_type: "satellite"
+      incremental_strategy: "append-only"
+    columns:
+      - name: hub_customer_key
+        description: "Foreign key reference to hub_customer"
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: "Customer business key"
+        tests:
+          - not_null
+
+      - name: customer_name
+        description: "Customer full name"
+        tests:
+          - not_null
+
+      - name: email
+        description: "Customer email address"
+
+      - name: phone
+        description: "Customer phone number"
+
+      - name: city
+        description: "Customer city"
+
+      - name: state
+        description: "Customer state"
+
+      - name: customer_created_at
+        description: "Timestamp when customer was created in source"
+
+      - name: hash_diff
+        description: "Hash of descriptive columns for change data capture"
+        tests:
+          - not_null
+
+      - name: load_date
+        description: "Date when the record was loaded"
+        tests:
+          - not_null
+
+      - name: load_timestamp
+        description: "Timestamp when the record was loaded"
+        tests:
+          - not_null
+
+      - name: record_source
+        description: "Source file or system identifier"
+        tests:
+          - not_null
+
+      - name: dbt_load_timestamp
+        description: "Timestamp when dbt loaded the record"
+        tests:
+          - not_null
+
+  - name: link_order_customer
+    description: "Raw Vault Link connecting Order and Customer entities. Establishes the many-to-many relationship."
+    meta:
+      owner: "Data Engineering"
+      tier: "raw_vault"
+      vault_type: "link"
+    columns:
+      - name: link_order_customer_key
+        description: "Surrogate key for the link connecting order and customer"
+        tests:
+          - not_null
+          - unique
+
+      - name: hub_order_key
+        description: "Foreign key reference to hub_order"
+        tests:
+          - not_null
+
+      - name: hub_customer_key
+        description: "Foreign key reference to hub_customer (when created)"
+        tests:
+          - not_null
+
+      - name: order_id
+        description: "Order business key"
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: "Customer business key"
+        tests:
+          - not_null
+
+      - name: load_date
+        description: "Date when the relationship was established"
+        tests:
+          - not_null
+
+      - name: load_timestamp
+        description: "Timestamp when the link was loaded"
+        tests:
+          - not_null
+
+      - name: record_source
+        description: "Source file or system identifier"
+        tests:
+          - not_null
+
+      - name: dbt_load_timestamp
+        description: "Timestamp when dbt loaded the record"
+        tests:
+          - not_null
+
+  - name: sat_order_details
+    description: "Raw Vault Satellite for Order attributes. Append-only satellite tracking order characteristics with change detection."
+    meta:
+      owner: "Data Engineering"
+      tier: "raw_vault"
+      vault_type: "satellite"
+      incremental_strategy: "append-only"
+    columns:
+      - name: hub_order_key
+        description: "Foreign key reference to hub_order"
+        tests:
+          - not_null
+
+      - name: order_id
+        description: "Order business key"
+        tests:
+          - not_null
+
+      - name: order_amount
+        description: "Total order amount"
+        tests:
+          - not_null
+
+      - name: order_status
+        description: "Current status of the order (placed, shipped, delivered, cancelled)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['placed', 'shipped', 'delivered', 'cancelled']
+
+      - name: payment_method
+        description: "Payment method used for the order"
+
+      - name: order_timestamp
+        description: "Timestamp when the order was placed"
+        tests:
+          - not_null
+
+      - name: order_date
+        description: "Date when the order was placed"
+        tests:
+          - not_null
+
+      - name: hash_diff
+        description: "Hash of descriptive columns for change data capture"
+        tests:
+          - not_null
+
+      - name: load_date
+        description: "Date when the record was loaded"
+        tests:
+          - not_null
+
+      - name: load_timestamp
+        description: "Timestamp when the record was loaded"
+        tests:
+          - not_null
+
+      - name: record_source
+        description: "Source file or system identifier"
+        tests:
+          - not_null
+
+      - name: dbt_load_timestamp
+        description: "Timestamp when dbt loaded the record"
+        tests:
+          - not_null

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "Flattened staging model for order item arrays."
+    columns:
+      - name: hash_order_item_id
+        description: "Hash-based surrogate key generated from order_id and product_id."
+        tests:
+          - not_null
+          - unique
+
+      - name: hash_order_id
+        description: "Hash-based order key generated from order_id."
+        tests:
+          - not_null
+
+      - name: order_id
+        description: "Order identifier inherited from parent order JSON."
+        tests:
+          - not_null
+
+      - name: product_id
+        description: "Product identifier extracted from flattened items array."
+        tests:
+          - not_null
+
+      - name: quantity
+        description: "Item quantity converted into integer."
+        tests:
+          - not_null
+
+      - name: unit_price
+        description: "Item unit price converted into numeric type."
+        tests:
+          - not_null
+
+      - name: line_total
+        description: "Calculated item-level amount using quantity multiplied by unit_price."
+        tests:
+          - not_null

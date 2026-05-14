@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: "Incremental daily revenue mart with a 48-hour look-back for late-arriving orders."
+    columns:
+      - name: metric_date
+        description: "Revenue date grain."
+        tests:
+          - not_null
+          - unique
+
+      - name: order_count
+        description: "Number of orders contributing to the day."
+        tests:
+          - not_null
+
+      - name: gross_revenue
+        description: "Total revenue for the day."
+        tests:
+          - not_null
+
+      - name: avg_order_value
+        description: "Average order value for the day."
+
+      - name: latest_source_loaded_at
+        description: "Latest source load timestamp used in the aggregation."
+        tests:
+          - not_null
+
+  - name: mart_inventory_turnover
+    description: "Incremental inventory turnover mart with a 48-hour look-back across inventory and revenue inputs."
+    columns:
+      - name: metric_date
+        description: "Daily KPI grain."
+        tests:
+          - not_null
+          - unique
+
+      - name: order_count
+        description: "Order count matched to the inventory day."
+        tests:
+          - not_null
+
+      - name: gross_revenue
+        description: "Revenue matched to the inventory day."
+        tests:
+          - not_null
+
+      - name: total_stock_quantity
+        description: "Aggregated stock quantity across inventory products."
+        tests:
+          - not_null
+
+      - name: total_inventory_value
+        description: "Aggregated inventory value using stock_quantity * unit_cost."
+        tests:
+          - not_null
+
+      - name: inventory_turnover_ratio
+        description: "Revenue divided by total inventory value for the day."
+
+      - name: active_product_count
+        description: "Number of active products contributing to the inventory value."
+        tests:
+          - not_null
+
+      - name: latest_snapshot_at
+        description: "Latest inventory snapshot timestamp used for the day."
+        tests:
+          - not_null
+
+      - name: latest_revenue_loaded_at
+        description: "Latest revenue source load timestamp used for the day."
