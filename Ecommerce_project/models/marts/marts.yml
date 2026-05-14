@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: mart_daily_revenues
+  - name: mart_daily_revenue
     description: "Incremental daily revenue mart with a 48-hour look-back for late-arriving orders."
     columns:
       - name: metric_date
@@ -28,7 +28,7 @@ models:
         tests:
           - not_null
 
-  - name: mart_inventory_turnovers
+  - name: mart_inventory_turnover
     description: "Incremental inventory turnover mart with a 48-hour look-back across inventory and revenue inputs."
     columns:
       - name: metric_date

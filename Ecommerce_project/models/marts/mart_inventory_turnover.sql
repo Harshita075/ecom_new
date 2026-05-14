@@ -23,7 +23,7 @@ revenue_by_day as (
         gross_revenue,
         avg_order_value,
         latest_source_loaded_at
-    from {{ ref('mart_daily_revenues') }}
+    from {{ ref('mart_daily_revenue') }}
 ),
 
 inventory_impacted_dates as (
